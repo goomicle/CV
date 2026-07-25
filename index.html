@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marco Antonio Gómez López — CV</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Press+Start+2P&display=swap');
+
+:root{
+  --bg:#17151d;
+  --paper:#ffffff;
+  --ink:#211d2c;
+  --purple:#7560a8;
+  --purple-dark:#40355f;
+  --lav:#c8b8dc;
+  --yellow:#e9d24e;
+  --pink:#d99ab5;
+  --green:#9fc59a;
+  --blue:#8db8d4;
+  --line:#1c1724;
+}
+
+*{box-sizing:border-box}
+
+html,body{
+  margin:0;
+  padding:0;
+  background: var(--bg);
+  color:var(--ink);
+  font-family:"IBM Plex Mono",monospace;
+}
+
+body{
+  min-height:100vh;
+}
+
+.desktop{
+  width:min(1440px,100%);
+  margin:auto;
+  padding:26px;
+  position:relative;
+  z-index: 10; /* La interfaz se mantiene por encima del 3D */
+}
+
+.icon-save{color:#d94b58}
+.icon-folder{color:#e1b62d}
+.icon-game{color:#7560a8}
+.icon-trash{color:#6d9bb8}
+.icon-film{color:#d99ab5}
+.icon-ghost{color:#7560a8}
+.icon-tv{color:#6d9bb8}
+.icon-book{color:#9b6b9e}
+.icon-camera{color:#d28b45}
+
+/* =========================================================
+   EFECTO TETRIS Y NODOS DE ILUSTRADOR / INDESIGN
+   ========================================================= */
+.window{
+  background: var(--paper); /* Blanco puro */
+  border: 3px solid var(--line); 
+  box-shadow: 
+    4px 4px 0 var(--line), 
+    8px 8px 0 var(--purple-dark);
+  margin-bottom:24px;
+  position: relative;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Nodos de selección ocultos por defecto */
+.window::before, .window::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+  z-index: 10;
+}
+
+.window::before {
+  background: 
+    linear-gradient(var(--blue), var(--blue)) top left / 8px 8px no-repeat,
+    linear-gradient(var(--blue), var(--blue)) top right / 8px 8px no-repeat,
+    linear-gradient(var(--blue), var(--blue)) bottom left / 8px 8px no-repeat,
+    linear-gradient(var(--blue), var(--blue)) bottom right / 8px 8px no-repeat;
+  border: 2px solid transparent; 
+  transform: scale(1.015, 1.03);
+}
+
+.window:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 
+    7px 7px 0 var(--line), 
+    14px 14px 0 var(--purple-dark),
+    0 0 30px rgba(117, 96, 168, 0.3);
+}
+
+.window:hover::before {
+  opacity: 1; 
+}
+
+.titlebar{
+  height:38px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 12px;
+  background:var(--purple);
+  color:#fff;
+  border-bottom:3px solid var(--line);
+  font-size:13px;
+  font-weight:700;
+  text-transform: uppercase;
+}
+
+.titlebar.yellow{background:var(--yellow);color:var(--ink)}
+.titlebar.pink{background:var(--pink);color:var(--ink)}
+.titlebar.green{background:var(--green);color:var(--ink)}
+.titlebar.blue{background:var(--blue);color:var(--ink)}
+
+.window-buttons{
+  display:flex;
+  gap:6px;
+}
+
+.window-buttons span{
+  width:18px;
+  height:18px;
+  border:2px solid var(--line);
+  display:grid;
+  place-items:center;
+  background:var(--paper);
+  font-size:12px;
+  line-height:1;
+  box-shadow: 2px 2px 0 var(--line);
+}
+
+.hero{
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  min-height:385px;
+}
+
+.hero-main{
+  padding:34px 30px 28px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+.kicker{
+  display:inline-block;
+  width:max-content;
+  max-width:100%;
+  background:var(--yellow);
+  border:3px solid var(--line);
+  padding:7px 12px;
+  font-size:12px;
+  font-weight:700;
+  margin-bottom:18px;
+  box-shadow:4px 4px 0 var(--purple-dark);
+}
+
+h1{
+  font-family:"Press Start 2P",monospace;
+  font-size:clamp(25px,4vw,56px);
+  line-height:1.35;
+  margin:0 0 24px;
+  letter-spacing:-2px;
+  text-shadow: 5px 5px 0 var(--lav), -2px -2px 0 var(--pink);
+}
+
+.contact{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+  font-size:13px;
+  margin-top: 10px;
+}
+
+.contact-item{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  background: var(--paper);
+  border: 2px solid var(--line);
+  padding: 8px 12px;
+  font-weight: 600;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 3px 3px 0 var(--line);
+}
+
+.contact-item:nth-child(1) { border-left: 6px solid var(--pink); }
+.contact-item:nth-child(2) { border-left: 6px solid var(--blue); }
+.contact-item:nth-child(3) { border-left: 6px solid var(--green); }
+.contact-item:nth-child(4) { border-left: 6px solid var(--yellow); }
+
+.contact-item:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--purple-dark);
+}
+
+.contact-icon {
+  font-size: 22px;
+  color: var(--purple-dark);
+  line-height: 1;
+}
+
+.contact a{
+  color:inherit;
+  text-decoration:none;
+}
+.contact a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.hero-photo{
+  min-height:385px;
+  background:var(--lav);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  border-left:3px solid var(--line);
+  position: relative;
+}
+
+.hero-photo img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  display:block;
+}
+
+.main-layout{
+  display:grid;
+  grid-template-columns:1.05fr 1fr 1fr;
+  gap:24px;
+  align-items:start;
+}
+
+.column{
+  display:flex;
+  flex-direction:column;
+  gap:24px;
+}
+
+.content{
+  padding:22px;
+}
+
+p{
+  line-height:1.6;
+  font-size:12px;
+  margin:0 0 14px;
+}
+
+p:last-child{margin-bottom:0}
+
+ul{
+  margin:10px 0 0;
+  padding-left:18px;
+}
+
+li{
+  font-size:11px;
+  line-height:1.6;
+  margin-bottom:6px;
+}
+
+.job{
+  margin-bottom:24px;
+}
+.job:last-child{margin-bottom:0}
+
+.job-head{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  align-items:flex-start;
+  border-bottom:2px dashed var(--purple);
+  padding-bottom:8px;
+  margin-bottom:10px;
+}
+
+.job-title{
+  font-weight:800;
+  font-size:13px;
+}
+
+.job-date{
+  font-size:10px;
+  background:var(--lav);
+  border: 2px solid var(--line);
+  box-shadow: 2px 2px 0 var(--line);
+  padding:5px 8px;
+  white-space:nowrap;
+  font-weight: bold;
+}
+
+.skills-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+}
+
+.skill{
+  border:2px solid var(--line);
+  min-height:85px;
+  padding:10px 4px;
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:8px;
+  background: var(--paper);
+  box-shadow: 3px 3px 0 var(--line);
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+.skill:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--purple-dark);
+  background: var(--yellow);
+  cursor: crosshair;
+}
+
+.skill .icon{
+  font-size:26px;
+  font-weight:700;
+}
+
+.skill span{
+  font-size:10px;
+  font-weight:700;
+}
+
+.software-row{
+  display:grid;
+  grid-template-columns:95px 1fr 42px;
+  gap:10px;
+  align-items:center;
+  margin:10px 0;
+  font-size:11px;
+  font-weight: 600;
+}
+
+.bar{
+  height:12px;
+  border:2px solid var(--line);
+  background:#fff;
+  box-shadow: 2px 2px 0 var(--line);
+}
+
+.fill{
+  height:100%;
+  background:var(--purple);
+}
+
+.percent{
+  text-align:right;
+  font-weight:800;
+}
+
+.timeline{
+  position:relative;
+  padding-left:26px;
+}
+
+.timeline:before{
+  content:"";
+  position:absolute;
+  left:8px;
+  top:4px;
+  bottom:4px;
+  width:4px; 
+  background:var(--purple);
+  border: 1px solid var(--line);
+}
+
+.achievement{
+  position:relative;
+  margin-bottom:14px;
+  font-size:11px;
+  line-height:1.5;
+  transition: padding-left 0.2s;
+}
+.achievement:hover {
+  padding-left: 4px;
+}
+
+.achievement:before{
+  content:"";
+  position:absolute;
+  left:-25px;
+  top:3px;
+  width:10px;
+  height:10px;
+  border:2px solid var(--line);
+  background:var(--yellow);
+  box-shadow: 1px 1px 0 var(--line);
+}
+
+.year{
+  display:inline-block;
+  background:var(--lav);
+  border:2px solid var(--line);
+  padding:3px 6px;
+  margin-right:6px;
+  font-size:10px;
+  font-weight:800;
+  box-shadow: 2px 2px 0 var(--line);
+}
+
+.edu-item{
+  margin-bottom:18px;
+}
+.edu-item:last-child{margin-bottom:0}
+
+.edu-item strong{
+  display:block;
+  font-size:12px;
+}
+
+.edu-item small{
+  display:block;
+  font-size:11px;
+  line-height:1.5;
+  margin-top:4px;
+}
+
+.langs{
+  display:grid;
+  gap:10px;
+}
+
+.lang{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  font-size:11px;
+  border-bottom:2px dashed var(--line);
+  padding-bottom:6px;
+}
+
+.lang span:last-child{
+  font-weight:800;
+  color:var(--purple-dark);
+  text-align:right;
+}
+
+.interests{
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:10px;
+  text-align:center;
+}
+
+.interest{
+  font-size:10px;
+  font-weight: 600;
+  transition: transform 0.2s;
+}
+.interest:hover {
+  transform: scale(1.15) translateY(-2px);
+  color: var(--purple-dark);
+}
+
+.interest .icon{
+  display:block;
+  font-size:26px;
+  margin-bottom:6px;
+  font-weight:700;
+}
+
+.footer{
+  color:#e8e2d6;
+  font-size:11px;
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding:6px 4px;
+  text-shadow:0 0 8px rgba(233,210,78,.6);
+  position: relative;
+  z-index: 10;
+}
+
+@media(max-width:1050px){
+  .desktop{ padding:18px; }
+  .main-layout{ grid-template-columns:1fr 1fr; }
+  .main-layout .column:last-child{ grid-column:1 / -1; }
+}
+
+@media(max-width:800px){
+  .hero, .main-layout{ grid-template-columns:1fr; }
+  .hero-photo{
+    min-height:300px;
+    border-left:0;
+    border-top:3px solid var(--line);
+  }
+  .contact{ grid-template-columns:1fr; }
+  .skills-grid{ grid-template-columns:repeat(2,1fr); }
+  .interests{ grid-template-columns:repeat(3,1fr); }
+}
+
+@media print{
+  @page{ size:A4 landscape; margin:0; }
+  *{ -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
+  html, body{ width:297mm; height:210mm; margin:0 !important; padding:0 !important; background:var(--bg) !important; overflow:hidden !important; }
+  #bg-canvas, .scanlines { display: none !important; }
+  .desktop{ width:297mm; height:210mm; max-width:none; padding:5mm; margin:0; overflow:hidden; }
+  .window{ box-shadow:2px 2px 0 var(--line) !important; margin-bottom:2.5mm; break-inside:avoid; background: var(--paper) !important; border-width: 2px !important; }
+  .window::before { display: none !important; }
+  .titlebar{ height:6mm; padding:0 2mm; font-size:6.5px; border-bottom-width: 2px; }
+  .window-buttons{ gap:1mm; }
+  .window-buttons span{ width:3.5mm; height:3.5mm; font-size:5px; box-shadow: none; border-width: 1px; }
+  .hero{ height:53mm; min-height:0; grid-template-columns:1.2fr .8fr; }
+  .hero-main{ padding:5mm 6mm; }
+  .kicker{ padding:1.5mm 2mm; font-size:5.5px; margin-bottom:2.5mm; border-width:1px; box-shadow: 1.5px 1.5px 0 var(--purple-dark); }
+  h1{ font-size:22px; line-height:1.25; margin:0 0 3mm; letter-spacing:-1px; text-shadow: none !important; }
+  .contact{ gap:1.5mm 5mm; font-size:6px; margin-top: 2mm; grid-template-columns: 1fr 1fr; }
+  .contact-item { padding: 1.5mm; gap: 2mm; border-width: 1px; box-shadow: 1px 1px 0 var(--line); border-left-width: 2px; }
+  .contact-icon { font-size: 8px; }
+  .hero-photo{ min-height:0; height:53mm; border-width: 1px; }
+  .hero-photo img{ width:100%; height:100%; object-fit:contain; filter:none; }
+  .main-layout{ height:139mm; grid-template-columns:1.05fr 1fr 1fr; gap:2.5mm; }
+  .column{ gap:2.5mm; min-height:0; }
+  .column > .window{ margin-bottom:0; }
+  .content{ padding:3mm; }
+  p{ font-size:6.3px; line-height:1.3; margin-bottom:1.5mm; }
+  li{ font-size:5.8px; line-height:1.3; margin-bottom:.8mm; }
+  .job{ margin-bottom:3mm; }
+  .job-head{ gap:2mm; padding-bottom:1mm; margin-bottom:1mm; border-bottom-width: 1px; }
+  .job-title{ font-size:6.5px; }
+  .job-date{ font-size:5.5px; padding:1mm 1.3mm; border-width: 1px; box-shadow: 1px 1px 0 var(--line); }
+  .skills-grid{ gap:1mm; }
+  .skill{ min-height:14mm; padding:1mm; gap:1mm; border-width: 1px; box-shadow: 1px 1px 0 var(--line); }
+  .skill .icon{ font-size:13px; }
+  .skill span{ font-size:5.5px; }
+  .software-row{ grid-template-columns:17mm 1fr 8mm; gap:1.5mm; margin:1.5mm 0; font-size:5.8px; }
+  .bar{ height:1.7mm; border-width: 1px; box-shadow: none; }
+  .percent{ font-size:5.5px; }
+  .timeline{ padding-left:5mm; }
+  .timeline:before{ left:1.5mm; width:.5mm; border: none; }
+  .achievement{ font-size:5.7px; line-height:1.25; margin-bottom:1.6mm; }
+  .achievement:before{ left:-4.3mm; top:1mm; width:1.7mm; height:1.7mm; border-width:.5mm; box-shadow: none; }
+  .year{ font-size:5px; padding:.4mm 1mm; margin-right:1mm; border-width: 1px; box-shadow: none; }
+  .edu-item{ margin-bottom:2.5mm; }
+  .edu-item strong{ font-size:6px; }
+  .edu-item small{ font-size:5.6px; line-height:1.3; }
+  .langs{ gap:1.5mm; }
+  .lang{ font-size:5.8px; padding-bottom:1mm; border-bottom-width: 1px; }
+  .interests{ gap:1.5mm; }
+  .interest{ font-size:5.5px; }
+  .interest .icon{ font-size:13px; margin-bottom:1mm; }
+  .footer{ height:4mm; font-size:5.5px; padding:0; align-items:center; text-shadow: none; }
+  a{ color:inherit !important; text-decoration:none !important; }
+}
+
+/* =========================================================
+   ELEMENTOS DE AMBIENTE (Ahora al fondo para no tapar)
+   ========================================================= */
+#bg-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0; /* AL FONDO, DETRÁS DEL CONTENIDO */
+  pointer-events: none; 
+}
+
+.scanlines {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(rgba(0,0,0, 0) 50%, rgba(0,0,0, 0.1) 50%), 
+              linear-gradient(90deg, rgba(0,0,0, 0.03), rgba(0,0,0, 0.01), rgba(0,0,0, 0.03));
+  background-size: 100% 4px, 3px 100%;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+.window{
+  background-image:
+    linear-gradient(rgba(117,96,168,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(117,96,168,.05) 1px, transparent 1px);
+  background-size:16px 16px; 
+}
+.titlebar:before{
+  content:"[■] [□] [×]";
+  margin-right:10px;
+  letter-spacing:1px;
+  color:var(--yellow);
+  font-size:8px;
+}
+.titlebar.yellow:before{color:var(--purple-dark)}
+.titlebar.pink:before{color:var(--blue)}
+.titlebar.green:before{color:var(--purple-dark)}
+.titlebar.blue:before{color:var(--yellow)}
+</style>
+</head>
+
+<body>
+
+<!-- CANVAS 3D AHORA EN EL FONDO -->
+<canvas id="bg-canvas"></canvas>
+<div class="scanlines"></div>
+
+<div class="desktop">
+
+  <section class="window hero">
+    <div class="hero-main">
+      <div class="kicker">CURRICULUM_V2.3 / AVAILABLE FOR WORK</div>
+      <h1>MARCO ANTONIO<br>GÓMEZ LÓPEZ</h1>
+      <div class="kicker">ILUSTRADOR 2D · ANIMADOR · DISEÑADOR GRÁFICO</div>
+
+      <div class="contact">
+        <div class="contact-item">
+          <span class="contact-icon">✉</span>
+          <div><a href="mailto:pooktroduce@gmail.com">pooktroduce@gmail.com</a></div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">☎</span>
+          <div><a href="tel:+52871474997">871 474 4997</a></div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">⌖</span>
+          <div>Torreón, Coahuila, México</div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">◎</span>
+          <div><strong>Aztroshaper</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-photo">
+      <img src="marco.jpeg" alt="Marco Antonio Gómez López">
+    </div>
+  </section>
+
+  <div class="main-layout">
+
+    <div class="column">
+      <section class="window">
+        <div class="titlebar">profile.txt</div>
+        <div class="content">
+          <p>Artista visual y diseñador gráfico especializado en ilustración 2D, animación y stop motion. Cuento con experiencia en desarrollo visual para videojuegos, diseño de personajes, preparación de esqueletos para animación, identidad visual y producción de proyectos artísticos y culturales.</p>
+          <p>Me interesa el terror, lo fantástico y lo surrealista, aunque disfruto apropiarme y expandir cualquier vibe, mood o estética que el proyecto necesite.</p>
+          <p>Me adapto, aprendo y construyo imágenes y experiencias visuales que conectan.</p>
+        </div>
+      </section>
+
+      <section class="window">
+        <div class="titlebar pink">skills.sys</div>
+        <div class="content">
+          <div class="skills-grid">
+            <div class="skill"><div class="icon icon-save">✎</div><span>Ilustración<br>2D</span></div>
+            <div class="skill"><div class="icon icon-game">▣</div><span>Animación<br>2D</span></div>
+            <div class="skill"><div class="icon icon-film">▥</div><span>Stop<br>Motion</span></div>
+            <div class="skill"><div class="icon icon-folder">◆</div><span>Arte para<br>Videojuegos</span></div>
+            <div class="skill"><div class="icon icon-ghost">♟</div><span>Diseño de<br>Personajes</span></div>
+            <div class="skill"><div class="icon icon-camera">◉</div><span>Concept<br>Art</span></div>
+            <div class="skill"><div class="icon icon-book">⌘</div><span>Identidad<br>Visual</span></div>
+            <div class="skill"><div class="icon icon-tv">◇</div><span>Modelado 3D<br>y Layout</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="window">
+        <div class="titlebar">software.ini</div>
+        <div class="content">
+          <div class="software-row"><span>Photoshop</span><div class="bar"><div class="fill" style="width:100%"></div></div><span class="percent">100%</span></div>
+          <div class="software-row"><span>Illustrator</span><div class="bar"><div class="fill" style="width:70%"></div></div><span class="percent">70%</span></div>
+          <div class="software-row"><span>InDesign</span><div class="bar"><div class="fill" style="width:70%"></div></div><span class="percent">70%</span></div>
+          <div class="software-row"><span>Paint Tool SAI</span><div class="bar"><div class="fill" style="width:100%"></div></div><span class="percent">100%</span></div>
+          <div class="software-row"><span>Blender</span><div class="bar"><div class="fill" style="width:70%"></div></div><span class="percent">70%</span></div>
+          <div class="software-row"><span>Maya</span><div class="bar"><div class="fill" style="width:65%"></div></div><span class="percent">65%</span></div>
+          <div class="software-row"><span>Filmora</span><div class="bar"><div class="fill" style="width:100%"></div></div><span class="percent">100%</span></div>
+          <div class="software-row"><span>Clipchamp</span><div class="bar"><div class="fill" style="width:100%"></div></div><span class="percent">100%</span></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="column">
+      <section class="window">
+        <div class="titlebar yellow">experience.log</div>
+        <div class="content">
+          <div class="job">
+            <div class="job-head">
+              <div class="job-title">ILUSTRADOR 2D — CRYSTAL SOUL ARENA</div>
+              <div class="job-date">2023 — 2024</div>
+            </div>
+            <ul>
+              <li>Ilustración de gran parte del contenido visual del juego.</li>
+              <li>Diseño y desarrollo de personajes y elementos visuales.</li>
+              <li>Preparación de esqueletos para animaciones.</li>
+              <li>Adaptación de ilustraciones a las necesidades del proyecto.</li>
+            </ul>
+          </div>
+
+          <div class="job">
+            <div class="job-head">
+              <div class="job-title">DISEÑADOR GRÁFICO — PRÁCTICAS PROFESIONALES</div>
+              <div class="job-date">2024</div>
+            </div>
+            <b>IMCE · Instituto Municipal de Cultura y Educación de Torreón</b>
+            <ul>
+              <li>Desarrollo de piezas de comunicación gráfica.</li>
+              <li>Apoyo en difusión de actividades y eventos culturales.</li>
+              <li>Participación en gestión y producción de exposiciones.</li>
+            </ul>
+          </div>
+
+          <div class="job">
+            <div class="job-head">
+              <div class="job-title">GESTIÓN EN EVENTOS CULTURALES</div>
+              <div class="job-date">2023 — 2025</div>
+            </div>
+            <ul>
+              <li>Organización y producción de exposiciones y eventos culturales.</li>
+              <li>Apoyo en logística, montaje y difusión.</li>
+              <li>Colaboración en proyectos de arte y cultura.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="window">
+        <div class="titlebar">achievements.db</div>
+        <div class="content timeline">
+          <div class="achievement"><span class="year">2021</span><b>Selección oficial Ideatoon 2021</b> — Festival Internacional de Animación Pixelatl. Proyecto: <i>Atemporal</i>.</div>
+          <div class="achievement"><span class="year">2023</span><b>Tercer lugar</b> — Convocatoria Estatal de Ilustración Digital “Si Soy: Construyendo Identidades”.</div>
+          <div class="achievement"><span class="year">2023</span><b>Selección oficial</b> — Bienal de Plástica Joven Arte Nuevo.</div>
+          <div class="achievement"><span class="year">2024</span><b>Beca del 100%</b> — Centro de Artes del Norte.</div>
+          <div class="achievement"><span class="year">2025</span><b>Primer lugar</b> — 3er Concurso de Dibujo San Patricio Fest.</div>
+          <div class="achievement"><span class="year">2025</span><b>Selección</b> — Bienal Nacional Guillermo Sepúlveda.</div>
+          <div class="achievement"><span class="year">2025</span><b>Participación internacional</b> — Concurso de Grabado Ex Libris, Estonia.</div>
+        </div>
+      </section>
+    </div>
+
+    <div class="column">
+      <section class="window">
+        <div class="titlebar green">education.edu</div>
+        <div class="content">
+          <div class="edu-item">
+            <strong>LICENCIATURA EN DISEÑO Y COMUNICACIÓN GRÁFICA</strong>
+            <small>Universidad Autónoma de La Laguna<br>2022 — 2026</small>
+            <small><b> CUM LAUDE</b></small>
+          </div>
+
+          <div class="edu-item">
+            <strong>DIPLOMADO ARTÍSTICO EN EXPLORACIÓN DE MEDIOS</strong>
+            <small>Centro de Artes del Norte<br>2024 — 2026</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="window">
+        <div class="titlebar blue">languages.cfg</div>
+        <div class="content langs">
+          <div class="lang"><span>Español</span><span>Nativo</span></div>
+          <div class="lang"><span>Inglés</span><span>Nivel 7B (TOEFL)</span></div>
+          <div class="lang"><span>Japonés</span><span>Nivel 3</span></div>
+        </div>
+      </section>
+
+      <section class="window">
+        <div class="titlebar pink">exhibitions.gallery</div>
+        <div class="content">
+          <div class="achievement"><span class="year">2021</span><b>Muestra Ideatoon</b> — Annecy, Francia.</div>
+          <div class="achievement"><span class="year">2022</span><b>Albas Oníricas</b> — Colectivo Venetus / Café Tumbao, Torreón.</div>
+          <div class="achievement"><span class="year">2023</span><b>Aquellos Ciclos Eternos</b> — Exposición individual, Museo de la Moneda, Torreón.</div>
+          <div class="achievement"><span class="year">2023</span><b>Imaginarios Renaciendo de la Obra</b> — Museo de la Revolución, Torreón.</div>
+          <div class="achievement"><span class="year">2023</span><b>Bienal de Plástica Joven Arte Nuevo</b> — Torreón.</div>
+          <div class="achievement"><span class="year">2023</span><b>Si Soy: Construyendo Identidades</b> — Ateneo Fuente, Saltillo.</div>
+        </div>
+      </section>
+    </div>
+
+  </div>
+
+  <section class="window">
+    <div class="titlebar">interests.sys // VISUAL_MODULE  </div>
+    <div class="content interests">
+      <div class="interest"><span class="icon icon-ghost">◉</span>Terror &<br>Fantasía</div>
+      <div class="interest"><span class="icon icon-film">▣</span>Animación</div>
+      <div class="interest"><span class="icon icon-game">◆</span>Videojuegos</div>
+      <div class="interest"><span class="icon icon-book">▤</span>Narrativa<br>Visual</div>
+      <div class="interest"><span class="icon icon-camera">◉</span>Fotografía</div>
+      <div class="interest"><span class="icon icon-tv">⌕</span>Exploración<br>Visual</div>
+    </div>
+  </section>
+
+  <div class="footer">
+    <span>▸ C:\> keep_creating.exe</span>
+    <span>© Marco Antonio Gómez López</span>
+    <span>◉ online</span>
+  </div>
+
+</div>
+
+<!-- THREE.JS LIBRARY -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+  const canvas = document.querySelector('#bg-canvas');
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2('#17151d', 0.012); 
+
+  const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+  const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+  renderer.setClearColor( 0x000000, 0 );
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+  const gridHelper = new THREE.GridHelper(200, 100, 0x40355f, 0x292333);
+  gridHelper.position.y = -15;
+  scene.add(gridHelper);
+
+  const tetrisPieces = [];
+  const colors = [0xd99ab5, 0xe9d24e, 0x9fc59a, 0x8db8d4];
+
+  function createTetromino(colorHex) {
+    const types = ['I', 'O', 'T', 'L', 'S', 'Z', 'J'];
+    const type = types[Math.floor(Math.random() * types.length)];
+    const group = new THREE.Group();
+    
+    const mat = new THREE.MeshBasicMaterial({ 
+      color: colorHex, 
+      wireframe: true, 
+      transparent: true,
+      opacity: 0.5 // Opacidad equilibrada para el fondo
+    });
+    const geo = new THREE.BoxGeometry(3, 3, 3);
+    
+    const blocks = [];
+    const s = 3; 
+    if(type === 'I') blocks.push([0,0,0],[s,0,0],[-s,0,0],[s*2,0,0]);
+    if(type === 'O') blocks.push([0,0,0],[s,0,0],[0,s,0],[s,s,0]);
+    if(type === 'T') blocks.push([0,0,0],[-s,0,0],[s,0,0],[0,s,0]);
+    if(type === 'L') blocks.push([0,0,0],[-s,0,0],[s,0,0],[s,s,0]);
+    if(type === 'J') blocks.push([0,0,0],[-s,0,0],[s,0,0],[-s,s,0]);
+    if(type === 'S') blocks.push([0,0,0],[s,0,0],[0,s,0],[-s,s,0]);
+    if(type === 'Z') blocks.push([0,0,0],[-s,0,0],[0,s,0],[s,s,0]);
+
+    blocks.forEach(pos => {
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.set(pos[0], pos[1], pos[2]);
+      group.add(mesh);
+    });
+
+    const box = new THREE.Box3().setFromObject(group);
+    const center = new THREE.Vector3();
+    box.getCenter(center);
+    group.position.sub(center);
+
+    const pivot = new THREE.Group();
+    pivot.add(group);
+    return pivot;
+  }
+
+  for (let i = 0; i < 25; i++) {
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    const mesh = createTetromino(color);
+    
+    mesh.position.x = (Math.random() - 0.5) * 100;
+    mesh.position.y = (Math.random() - 0.5) * 80;
+    mesh.position.z = -5 - Math.random() * 40; 
+    
+    mesh.rotation.x = Math.random() * Math.PI;
+    mesh.rotation.y = Math.random() * Math.PI;
+    mesh.rotation.z = Math.random() * Math.PI;
+
+    mesh.userData = {
+      rx: (Math.random() - 0.5) * 0.008,
+      ry: (Math.random() - 0.5) * 0.008,
+      rz: (Math.random() - 0.5) * 0.005
+    };
+
+    tetrisPieces.push(mesh);
+    scene.add(mesh);
+  }
+
+  camera.position.z = 15;
+  camera.position.y = 0;
+
+  const clock = new THREE.Clock();
+
+  function animate() {
+    requestAnimationFrame(animate);
+    const elapsedTime = clock.getElapsedTime();
+
+    gridHelper.position.z = (elapsedTime * 3) % 2; 
+    
+    tetrisPieces.forEach(shape => {
+      shape.rotation.x += shape.userData.rx;
+      shape.rotation.y += shape.userData.ry;
+      shape.rotation.z += shape.userData.rz;
+      shape.position.y += Math.sin(elapsedTime * 1.5 + shape.position.x) * 0.01;
+    });
+
+    renderer.render(scene, camera);
+  }
+
+  animate();
+
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+</script>
+
+</body>
+</html>
